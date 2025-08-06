@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: terraform-mcp-server
+  namespace: mcp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: terraform-mcp-server
+  template:
+    metadata:
+      labels:
+        app: terraform-mcp-server
+    spec:
+      containers:
+      - name: terraform-mcp-server
+        image: hashicorp/terraform-mcp-server
+        env:
+        - name: TRANSPORT_MODE
+          value: "streamable-http"
+        - name: TRANSPORT_HOST
+          value: "0.0.0.0"
+        ports:
+        - containerPort: 8080
+          name: http
